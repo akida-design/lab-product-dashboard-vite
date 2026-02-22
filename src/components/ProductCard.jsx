@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from '../styles/ProductCard.module.css';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onRemove }) => {
   const cardClass = product.inStock
     ? styles.card
     : `${styles.card} ${styles.outOfStock} outOfStockClass`;
@@ -13,7 +13,7 @@ const ProductCard = ({ product }) => {
       <p className={product.inStock ? styles.inStock : styles.out}>
         {product.inStock ? 'In Stock' : 'Out of Stock'}
       </p>
-      {/* Remove button intentionally omitted per user request */}
+      <button onClick={onRemove}>Remove</button>
     </div>
   );
 };
