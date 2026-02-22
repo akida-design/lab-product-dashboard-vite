@@ -19,6 +19,10 @@ const App = () => {
     return true;
   });
 
+  const handleRemove = (id) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+  };
+
   return (
     <Container maxWidth="md" style={{ paddingTop: 24 }}>
       <Typography variant="h4" component="h1" gutterBottom>
@@ -37,7 +41,7 @@ const App = () => {
         </Button>
       </Stack>
 
-      <ProductList products={filteredProducts} />
+      <ProductList products={filteredProducts} onRemove={handleRemove} />
     </Container>
   );
 };
